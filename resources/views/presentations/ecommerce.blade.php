@@ -264,11 +264,11 @@
           <li>মোবাইলের জন্য সাজানো লেআউট</li>
           <li>নিচে সব সময় মেনু: হোম, শপ, কার্ট, অর্ডার</li>
           <li>হালকা, দ্রুত লোড হওয়া পেজ</li>
-          <li>এক ক্লিকে পুরো সাইট বাংলা বা ইংরেজি</li>
+          <li>সাইড মেনু থেকে এক ক্লিকে বাংলা বা ইংরেজি</li>
           <li>প্রোডাক্টের নাম ও বিবরণ বাংলায় লেখা যায়</li>
         </ul>
       </div>
-      <div class="phone-frame"><img src="/images/presentations/ecommerce/mobile-product.jpg" alt="মোবাইলে প্রোডাক্ট পেজ" loading="lazy"></div>
+      <div class="phone-frame"><img src="/images/presentations/ecommerce/mobile-home.jpg" alt="মোবাইলে হোমপেজ" loading="lazy"></div>
     </div>
   </section>
 
