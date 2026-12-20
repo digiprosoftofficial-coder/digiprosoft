@@ -40,6 +40,7 @@ Route::get('/terms-and-conditions', [PageController::class, 'terms'])->name('ter
 
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
+Route::view('/presentations/ecommerce-platform', 'presentations.ecommerce')->name('presentations.ecommerce-platform');
 
 Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
 Route::get('/services/{service}', [ServiceController::class, 'show'])->name('services.show');

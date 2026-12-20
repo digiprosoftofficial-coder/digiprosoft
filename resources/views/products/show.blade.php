@@ -17,6 +17,9 @@
                         <x-ui.button href="{{ route('contact.show', ['intent' => 'demo', 'service' => $product->slug]) }}" size="lg">{{ __('Request a Demo') }} <x-ui.icon name="arrow-right" class="h-4 w-4" /></x-ui.button>
                         <x-ui.button href="{{ route('contact.show', ['intent' => 'quote', 'service' => $product->slug]) }}" variant="secondary" size="lg">{{ __('Get a Quote') }}</x-ui.button>
                     @endif
+                    @if(Route::has('presentations.'.$product->slug))
+                        <x-ui.button href="{{ route('presentations.'.$product->slug) }}" variant="secondary" size="lg" target="_blank" rel="noopener">{{ __('View presentation') }}</x-ui.button>
+                    @endif
                 </div>
                 @if(!empty($product->target_audience))
                     <div class="mt-8">
