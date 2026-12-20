@@ -57,4 +57,29 @@ class AdminPanelTest extends TestCase
 
         $this->assertTrue(Product::query()->published()->where('slug', 'inventory-tracker')->exists());
     }
+
+    #[Test]
+    public function authenticated_users_can_save_a_bangla_translation(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        Livewire::test(CreateProduct::class)
+            ->fillForm([
+                'name' => 'Inventory Tracker',
+                'slug' => 'inventory-tracker',
+                'short_description' => 'Stock tracking for small shops.',
+                'translations.bn.name' => 'ইনভেন্টরি ট্র্যাকার',
+                'translations.bn.short_description' => 'ছোট দোকানের স্টক হিসাব।',
+                'is_active' => true,
+                'sort_order' => 10,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $product = Product::query()->where('slug', 'inventory-tracker')->firstOrFail();
+
+        $this->assertSame('Inventory Tracker', $product->name);
+        $this->assertSame('ইনভেন্টরি ট্র্যাকার', $product->translations['bn']['name']);
+        $this->assertSame('ছোট দোকানের স্টক হিসাব।', $product->localized('bn')->short_description);
+    }
 }

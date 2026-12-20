@@ -20,7 +20,8 @@ class HomeController extends Controller
     public function __invoke(): View
     {
         $products = ContentCache::rememberModels('home.products', Product::query()
-            ->published()->featured()->ordered()->with('category')->limit(6));
+            ->published()->featured()->ordered()->with('category')->limit(6))
+            ->map->localized();
 
         $services = ContentCache::rememberModels('home.services', Service::query()
             ->published()->ordered()->limit(7));

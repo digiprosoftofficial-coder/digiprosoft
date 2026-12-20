@@ -18,7 +18,8 @@ class ProductController extends Controller
     public function index(): View
     {
         $products = ContentCache::rememberModels('products.index', Product::query()
-            ->published()->ordered()->with('category'));
+            ->published()->ordered()->with('category'))
+            ->map->localized();
 
         $categories = ContentCache::rememberModels('products.categories', Category::query()
             ->ofType(Category::TYPE_PRODUCT));
@@ -47,14 +48,16 @@ class ProductController extends Controller
                 'category',
                 'services' => fn ($q) => $q->published()->ordered(),
             ])
-            ->firstOrFail();
+            ->firstOrFail()
+            ->localized();
 
         $relatedProducts = ContentCache::rememberModels("products.related.{$product->id}", Product::query()
             ->published()->with('category')
             ->whereKeyNot($product->id)
             ->when($product->category_id, fn ($q) => $q->orderByRaw('CASE WHEN category_id = ? THEN 0 ELSE 1 END', [$product->category_id]))
             ->ordered()
-            ->limit(3));
+            ->limit(3))
+            ->map->localized();
 
         $relatedPosts = ContentCache::rememberModels("products.posts.{$product->id}", Post::query()
             ->published()->with('category')

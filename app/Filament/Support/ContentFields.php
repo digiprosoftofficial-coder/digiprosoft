@@ -95,9 +95,9 @@ final class ContentFields
         return $fields;
     }
 
-    public static function features(): Repeater
+    public static function features(string $name = 'features'): Repeater
     {
-        return Repeater::make('features')
+        return Repeater::make($name)
             ->schema([
                 self::iconSelect(),
                 TextInput::make('title')->required()->maxLength(120),
@@ -108,9 +108,9 @@ final class ContentFields
             ->default([]);
     }
 
-    public static function benefits(): Repeater
+    public static function benefits(string $name = 'benefits'): Repeater
     {
-        return Repeater::make('benefits')
+        return Repeater::make($name)
             ->schema([
                 TextInput::make('title')->required()->maxLength(120),
                 TextInput::make('description')->required()->maxLength(400),
@@ -132,9 +132,9 @@ final class ContentFields
             ->default([]);
     }
 
-    public static function faqs(): Repeater
+    public static function faqs(string $name = 'faqs'): Repeater
     {
-        return Repeater::make('faqs')
+        return Repeater::make($name)
             ->schema([
                 TextInput::make('question')->required()->maxLength(255),
                 TextInput::make('answer')->required()->columnSpanFull(),

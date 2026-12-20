@@ -1,4 +1,8 @@
-@props(['benefits' => [], 'title' => 'What it means for your business', 'eyebrow' => 'Benefits'])
+@props(['benefits' => [], 'title' => null, 'eyebrow' => null])
+@php
+    $eyebrow ??= __('Benefits');
+    $title ??= __('What it means for your business');
+@endphp
 @if(!empty($benefits))
 <section class="section bg-brand-950 text-white" aria-labelledby="benefits-heading">
     <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-16">

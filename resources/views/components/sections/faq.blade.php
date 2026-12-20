@@ -1,4 +1,8 @@
-@props(['faqs' => [], 'title' => 'Frequently asked questions', 'eyebrow' => 'FAQ'])
+@props(['faqs' => [], 'title' => null, 'eyebrow' => null])
+@php
+    $eyebrow ??= __('FAQ');
+    $title ??= __('Frequently asked questions');
+@endphp
 @if(!empty($faqs) && count($faqs))
 <section class="section" aria-labelledby="faq-section-heading">
     <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-16">

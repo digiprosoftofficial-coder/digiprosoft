@@ -1,4 +1,8 @@
-@props(['screenshots' => [], 'title' => 'A look inside', 'eyebrow' => 'Screens'])
+@props(['screenshots' => [], 'title' => null, 'eyebrow' => null])
+@php
+    $eyebrow ??= __('Screens');
+    $title ??= __('A look inside');
+@endphp
 @if(!empty($screenshots))
 <section class="section-tight border-y border-ink-100 bg-ink-50/70" aria-labelledby="screens-heading">
     <div class="container-site">

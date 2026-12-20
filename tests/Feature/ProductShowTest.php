@@ -49,4 +49,43 @@ class ProductShowTest extends TestCase
             ->assertSee('Get a Quote')
             ->assertDontSee('Visit '.$product->name);
     }
+
+    #[Test]
+    public function bangla_visitors_see_the_translated_product_content(): void
+    {
+        $this->withSession(['locale' => 'bn'])
+            ->get('/products/ecommerce-platform')
+            ->assertOk()
+            ->assertSee('ই-কমার্স প্ল্যাটফর্ম')
+            ->assertSee('Steadfast ও Pathao কুরিয়ার বুকিং')
+            ->assertSee('কোন কোন কুরিয়ার সাপোর্ট করে?')
+            ->assertSee('সমস্যা আর আমাদের সমাধান')
+            ->assertDontSee('Steadfast & Pathao courier booking');
+    }
+
+    #[Test]
+    public function english_visitors_keep_the_english_product_content(): void
+    {
+        $this->withSession(['locale' => 'en'])
+            ->get('/products/ecommerce-platform')
+            ->assertOk()
+            ->assertSee('Steadfast & Pathao courier booking')
+            ->assertDontSee('ই-কমার্স প্ল্যাটফর্ম');
+    }
+
+    #[Test]
+    public function blank_bangla_fields_fall_back_to_english(): void
+    {
+        $product = Product::query()->where('slug', 'hotel-management-system')->firstOrFail();
+        $product->update(['translations' => ['bn' => ['name' => 'হোটেল ম্যানেজমেন্ট সিস্টেম', 'tagline' => '']]]);
+
+        $this->withSession(['locale' => 'bn'])
+            ->get('/products/hotel-management-system')
+            ->assertOk()
+            ->assertSee('হোটেল ম্যানেজমেন্ট সিস্টেম')
+            ->assertSee($product->tagline)
+            ->assertSee($product->short_description);
+
+        $this->assertSame('Hotel Management System', $product->fresh()->name);
+    }
 }

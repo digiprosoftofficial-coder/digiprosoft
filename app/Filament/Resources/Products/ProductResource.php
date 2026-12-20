@@ -88,6 +88,24 @@ class ProductResource extends Resource
                             ->columnSpanFull(),
                     ])
                     ->columns(2),
+                Section::make('Bangla translation')
+                    ->description('Shown when visitors switch the site to Bangla. Leave a field empty to show the English text.')
+                    ->collapsed()
+                    ->schema([
+                        TextInput::make('translations.bn.name')->label('Name')->maxLength(190),
+                        TextInput::make('translations.bn.tagline')->label('Tagline')->maxLength(190),
+                        Textarea::make('translations.bn.short_description')->label('Short description')->rows(3)->columnSpanFull(),
+                        MarkdownEditor::make('translations.bn.description')->label('Description')->columnSpanFull(),
+                        MarkdownEditor::make('translations.bn.problem')->label('Problem')->columnSpanFull(),
+                        MarkdownEditor::make('translations.bn.solution')->label('Solution')->columnSpanFull(),
+                        TagsInput::make('translations.bn.target_audience')->label('Target audience')->columnSpanFull(),
+                        ContentFields::features('translations.bn.features')->label('Features')->columnSpanFull(),
+                        ContentFields::benefits('translations.bn.benefits')->label('Benefits')->columnSpanFull(),
+                        ContentFields::faqs('translations.bn.faqs')->label('FAQs')->columnSpanFull(),
+                        TextInput::make('translations.bn.seo_title')->label('SEO title')->maxLength(70),
+                        TextInput::make('translations.bn.seo_description')->label('SEO description')->maxLength(320),
+                    ])
+                    ->columns(2),
                 Section::make('Publishing')
                     ->schema(ContentFields::publishing())
                     ->columns(2),

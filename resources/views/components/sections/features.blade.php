@@ -1,4 +1,8 @@
-@props(['features' => [], 'eyebrow' => 'Features', 'title' => 'What’s included', 'intro' => null, 'id' => 'features'])
+@props(['features' => [], 'eyebrow' => null, 'title' => null, 'intro' => null, 'id' => 'features'])
+@php
+    $eyebrow ??= __('Features');
+    $title ??= __('What’s included');
+@endphp
 @if(!empty($features))
 <section class="section" aria-labelledby="{{ $id }}-heading" id="{{ $id }}">
     <div class="container-site">
